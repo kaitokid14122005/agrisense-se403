@@ -1,0 +1,21 @@
+[Signer] Đã nạp Cloud Private Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_private.pem
+[Actuator] Đã nạp Cloud Public Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_public.pem
+
+========================================================
+  [QA-02] BẮT ĐẦU KIỂM THỬ HIỆU NĂNG & ĐỘ TRỄ (PERFORMANCE)
+  - Số lượng lệnh điều khiển van: 250 (>= 200)
+  - Mục tiêu độ trễ điều khiển van: <= 3.0 giây
+  - Mục tiêu độ trễ cảnh báo:      <= 60.0 giây
+========================================================
+
+--- KẾT QUẢ ĐO ĐỘ TRỄ LỆNH VAN (N = 250 lệnh) ---
+  - p50 (Median):   2.67 ms
+  - p95:            2.88 ms
+  - p99:            2.98 ms (Mục tiêu: <= 3000 ms)
+  - Min / Max:      2.34 ms / 3.21 ms
+  - Đánh giá lệnh:  PASSED (ĐẠT)
+
+--- KẾT QUẢ ĐO ĐỘ TRỄ CẢNH BÁO KHẨN CẤP (CEP ENGINE) ---
+  - Trung bình:     0.004 ms
+  - p95:            0.005 ms (Mục tiêu: <= 60.000 ms)
+  - Đánh giá alert: PASSED (ĐẠT)

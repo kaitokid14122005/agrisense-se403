@@ -1,0 +1,31 @@
+﻿# Command: python -m unittest discover -s tests -p "test_*.py"
+# Timestamp: 2026-11-29T16:52:32.1049375+07:00
+# Available RAM: 1.1 GB
+
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 4932)
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 4932)
+[Signer] Đã nạp Cloud Private Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_private.pem
+[Actuator] Đã nạp Cloud Public Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_public.pem
+[Signer] Đã nạp Cloud Private Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_private.pem
+[Actuator] Đã nạp Cloud Public Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_public.pem
+[Signer] Đã nạp Cloud Private Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_private.pem
+[Actuator] Đã nạp Cloud Public Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_public.pem
+[Signer] Đã nạp Cloud Private Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_private.pem
+[Actuator] Đã nạp Cloud Public Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_public.pem
+[Signer] Đã nạp Cloud Private Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_private.pem
+[Actuator] Đã nạp Cloud Public Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_public.pem
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 4932)
+python : .............
+At line:6 char:1
++ python -m unittest discover -s tests -p "test_*.py" 2>&1 | Out-File - ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (.............:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+----------------------------------------------------------------------
+Ran 13 tests in 0.120s
+
+OK

@@ -1,0 +1,32 @@
+﻿# Command: python tests/qa/qa_scalability.py
+# Timestamp: 2026-11-29T16:51:35.4960105+07:00
+# Available RAM: 0.93 GB
+
+
+========================================================
+  [QA-03] BẮT ĐẦU KIỂM THỬ KHẢ NĂNG MỞ RỘNG (SCALABILITY)
+  - Các nấc kiểm thử: 1.000 -> 5.000 -> 10.000 Cảm biến
+  - Đo đạc: Thông lượng (Throughput), Tiêu hao CPU, RAM, Consumer Lag
+========================================================
+[Đang đo Tier: 1,000 Cảm biến]...
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 24488)
+  -> Thông lượng ghi nhận: 683.3 msg/s (Kỳ vọng chuẩn: 33.3 msg/s)
+  -> Tiêu hao RAM:        20.9 MB (CPU: 49.6%)
+[Đang đo Tier: 5,000 Cảm biến]...
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 24488)
+  -> Thông lượng ghi nhận: 663.4 msg/s (Kỳ vọng chuẩn: 166.7 msg/s)
+  -> Tiêu hao RAM:        21.5 MB (CPU: 54.4%)
+[Đang đo Tier: 10,000 Cảm biến]...
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 24488)
+  -> Thông lượng ghi nhận: 702.7 msg/s (Kỳ vọng chuẩn: 333.3 msg/s)
+  -> Tiêu hao RAM:        22.1 MB (CPU: 56.2%)
+
+--- KẾT QUẢ NGOẠI SUY CHO 50.000 THIẾT BỊ ---
+  - Yêu cầu thông lượng chuẩn:  1666.7 msg/s
+  - Yêu cầu tải đỉnh (5x):     8333.3 msg/s
+  - Năng lực đo được đơn node: 683.1 msg/s
+  - Đáp ứng tải chuẩn đơn node: CẦN SCALE
+  - Đáp ứng tải đỉnh 5x:        CẦN CLUSTERING KAFKA (Đã nêu giải pháp v2)

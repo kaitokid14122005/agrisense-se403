@@ -1,0 +1,40 @@
+===========================================================================
+AGRISENSE ARCHITECTURAL OPTIMIZATION BENCHMARK: V1 vs V2
+So sánh: Single-record Commit (v1) vs Group Commit Batch Ingest (v2)
+===========================================================================
+
+[Benchmarking with N = 1,000 telemetry messages]...
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 21440)
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 21440)
+  -> v1 (Single commit): 1.769s | Throughput: 565.3 msg/s
+  -> v2 (Group commit):  0.130s | Throughput: 7,677.9 msg/s
+  -> HIỆU QUẢ TĂNG TỐC:  13.6x LẦN!
+
+[Benchmarking with N = 3,000 telemetry messages]...
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 21440)
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 21440)
+  -> v1 (Single commit): 5.622s | Throughput: 533.6 msg/s
+  -> v2 (Group commit):  0.171s | Throughput: 17,593.2 msg/s
+  -> HIỆU QUẢ TĂNG TỐC:  33.0x LẦN!
+
+[Benchmarking with N = 5,000 telemetry messages]...
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 21440)
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 21440)
+  -> v1 (Single commit): 8.334s | Throughput: 600.0 msg/s
+  -> v2 (Group commit):  0.098s | Throughput: 51,100.7 msg/s
+  -> HIỆU QUẢ TĂNG TỐC:  85.2x LẦN!
+
+===========================================================================
+BẢNG TỔNG KẾT SO SÁNH TRƯỚC / SAU CẢI TIẾN KIẾN TRÚC:
+Quy mô (N)   | v1 Throughput    | v2 Throughput    | Tăng tốc    
+---------------------------------------------------------------------------
+1,000        | 565.3       msg/s | 7,677.9     msg/s | 13.6x
+3,000        | 533.6       msg/s | 17,593.2    msg/s | 33.0x
+5,000        | 600.0       msg/s | 51,100.7    msg/s | 85.2x
+===========================================================================

@@ -1,0 +1,44 @@
+﻿# Command: python tests/qa/qa_v2_optimization_benchmark.py
+# Timestamp: 2026-11-29T16:51:54.8715457+07:00
+# Available RAM: 0.9 GB
+
+===========================================================================
+AGRISENSE ARCHITECTURAL OPTIMIZATION BENCHMARK: V1 vs V2
+So sánh: Single-record Commit (v1) vs Group Commit Batch Ingest (v2)
+===========================================================================
+
+[Benchmarking with N = 1,000 telemetry messages]...
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 20712)
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 20712)
+  -> v1 (Single commit): 1.301s | Throughput: 768.8 msg/s
+  -> v2 (Group commit):  0.026s | Throughput: 38,155.0 msg/s
+  -> HIỆU QUẢ TĂNG TỐC:  49.6x LẦN!
+
+[Benchmarking with N = 3,000 telemetry messages]...
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 20712)
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 20712)
+  -> v1 (Single commit): 3.840s | Throughput: 781.2 msg/s
+  -> v2 (Group commit):  0.050s | Throughput: 59,476.0 msg/s
+  -> HIỆU QUẢ TĂNG TỐC:  76.1x LẦN!
+
+[Benchmarking with N = 5,000 telemetry messages]...
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 20712)
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 20712)
+  -> v1 (Single commit): 6.615s | Throughput: 755.8 msg/s
+  -> v2 (Group commit):  0.080s | Throughput: 62,699.6 msg/s
+  -> HIỆU QUẢ TĂNG TỐC:  83.0x LẦN!
+
+===========================================================================
+BẢNG TỔNG KẾT SO SÁNH TRƯỚC / SAU CẢI TIẾN KIẾN TRÚC:
+Quy mô (N)   | v1 Throughput    | v2 Throughput    | Tăng tốc    
+---------------------------------------------------------------------------
+1,000        | 768.8       msg/s | 38,155.0    msg/s | 49.6x
+3,000        | 781.2       msg/s | 59,476.0    msg/s | 76.1x
+5,000        | 755.8       msg/s | 62,699.6    msg/s | 83.0x
+===========================================================================

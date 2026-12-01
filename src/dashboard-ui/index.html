@@ -1,11 +1,227 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <title>AgriSense — Dashboard Giám sát Thời gian thực</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSense — Realtime Farm Dashboard</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --border: #334155;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: var(--bg); color: var(--text-main); padding: 20px; }
+        header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 15px; margin-bottom: 20px; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+        .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+        .badge-online { background: rgba(16, 185, 129, 0.2); color: var(--primary); border: 1px solid var(--primary); }
+        .badge-offline { background: rgba(239, 68, 68, 0.2); color: var(--danger); border: 1px solid var(--danger); }
+        .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+        .card-title { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; }
+        .card-value { font-size: 2rem; font-weight: 700; }
+        .zones-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .zone-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+        .zone-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .zone-name { font-size: 1.1rem; font-weight: 600; color: #38bdf8; }
+        .zone-metrics { display: flex; justify-content: space-between; margin-bottom: 12px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px; }
+        .zone-metric-item span { display: block; font-size: 0.75rem; color: var(--text-muted); }
+        .zone-metric-item strong { font-size: 1.1rem; }
+        .valve-box { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.05); padding: 12px; border-radius: 8px; }
+        .btn { padding: 8px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; border: none; transition: 0.2s; }
+        .btn-open { background: var(--primary); color: #fff; }
+        .btn-open:hover { background: #059669; }
+        .btn-close { background: var(--danger); color: #fff; }
+        .btn-close:hover { background: #dc2626; }
+        .alerts-section { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+        .alert-item { display: flex; gap: 12px; padding: 10px; border-bottom: 1px solid var(--border); align-items: center; font-size: 0.9rem; }
+        .alert-item:last-child { border-bottom: none; }
+        .alert-tag { padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700; }
+        .tag-critical { background: var(--danger); color: white; }
+        .tag-warning { background: var(--warning); color: black; }
+    </style>
 </head>
 <body>
-  <h1>🌱 AgriSense Real-Time Dashboard (SE403)</h1>
-  <p>Giám sát &gt;= 1.000 cảm biến, trạng thái Edge Gateway và Device Shadow (Desired / Reported).</p>
+    <header>
+        <div class="logo">🌱 AgriSense IoT — Nông Trại Thông Minh</div>
+        <div>
+            <span class="badge badge-online" id="net-badge">● KẾT NỐI CLOUD</span>
+            <span style="margin-left: 10px; color: var(--text-muted); font-size: 0.85rem;" id="time-now">--:--:--</span>
+        </div>
+    </header>
+
+    <!-- METRICS TỔNG QUAN -->
+    <div class="metrics-grid">
+        <div class="card">
+            <div class="card-title">Tổng Dữ Liệu TSDB</div>
+            <div class="card-value" id="val-total-msgs" style="color: var(--primary);">0</div>
+        </div>
+        <div class="card">
+            <div class="card-title">Cảm Biến Hoạt Động</div>
+            <div class="card-value" id="val-active-sensors">1,000</div>
+        </div>
+        <div class="card">
+            <div class="card-title">Thông Lượng Ingestion</div>
+            <div class="card-value" id="val-throughput" style="color: #38bdf8;">-- msg/s</div>
+        </div>
+        <div class="card">
+            <div class="card-title">Trạng Thái Van Tưới Lô 1</div>
+            <div class="card-value" id="val-valve-main-state" style="color: var(--warning);">CLOSED</div>
+        </div>
+    </div>
+
+    <!-- DANH SÁCH KHU VỰC VƯỜN -->
+    <h2 style="font-size: 1.2rem; margin-bottom: 12px;">🌾 Giám Sát & Điều Khiển Theo Vùng Trồng</h2>
+    <div class="zones-grid" id="zones-container">
+        <!-- Zones will be rendered dynamically -->
+    </div>
+
+    <!-- BẢNG CẢNH BÁO KHẨN CẤP -->
+    <div class="alerts-section">
+        <h2 style="font-size: 1.1rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+            🚨 Luồng Cảnh Báo Khẩn Cấp (Realtime Alerts & Zalo ZNS Simulator)
+        </h2>
+        <div id="alerts-container">
+            <div style="color: var(--text-muted); font-size: 0.9rem;">Đang kết nối luồng sự kiện...</div>
+        </div>
+    </div>
+
+    <script>
+        const INGEST_API = "http://localhost:8081";
+        const SHADOW_API = "http://localhost:8082";
+
+        function updateTime() {
+            document.getElementById("time-now").innerText = new Date().toLocaleTimeString("vi-VN");
+        }
+        setInterval(updateTime, 1000);
+
+        async function fetchStats() {
+            try {
+                const res = await fetch(`${INGEST_API}/api/v1/telemetry/stats`);
+                const data = await res.json();
+                document.getElementById("val-total-msgs").innerText = Number(data.tsdb_total_records).toLocaleString();
+                document.getElementById("val-throughput").innerText = data.throughput_avg_msg_per_sec + " msg/s";
+            } catch (e) {
+                console.error("Stats fetch error:", e);
+            }
+        }
+
+        async function fetchZones() {
+            try {
+                const res = await fetch(`${INGEST_API}/api/v1/zones/overview`);
+                const data = await res.json();
+                const container = document.getElementById("zones-container");
+                if (!data.zones || data.zones.length === 0) return;
+
+                container.innerHTML = data.zones.map(z => `
+                    <div class="zone-card">
+                        <div class="zone-header">
+                            <span class="zone-name">${z.zone}</span>
+                            <span class="badge badge-online">${z.active_devices} Cảm biến</span>
+                        </div>
+                        <div class="zone-metrics">
+                            <div class="zone-metric-item">
+                                <span>ĐỘ ẨM TB</span>
+                                <strong style="color: ${z.avg_moisture < 40 ? 'var(--danger)' : 'var(--primary)'}">${z.avg_moisture}%</strong>
+                            </div>
+                            <div class="zone-metric-item">
+                                <span>NHIỆT ĐỘ</span>
+                                <strong>${z.avg_temperature}°C</strong>
+                            </div>
+                            <div class="zone-metric-item">
+                                <span>ÁNH SÁNG</span>
+                                <strong>${Number(z.avg_light_lux || 0).toLocaleString()} lux</strong>
+                            </div>
+                            <div class="zone-metric-item">
+                                <span>PIN TB</span>
+                                <strong>${z.avg_battery}%</strong>
+                            </div>
+                        </div>
+                        <div class="valve-box">
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted);">VAN TƯỚI KHU VỰC</div>
+                                <div style="font-weight: 700; font-size: 1rem;" id="valve-label-${z.zone}">TỰ ĐỘNG (AUTO)</div>
+                            </div>
+                            <div>
+                                <button class="btn btn-open" onclick="controlValve('valve_main', 'OPEN')">BẬT</button>
+                                <button class="btn btn-close" onclick="controlValve('valve_main', 'CLOSE')">TẮT</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (e) {
+                console.error("Zones fetch error:", e);
+            }
+        }
+
+        async function fetchAlerts() {
+            try {
+                const res = await fetch(`${INGEST_API}/api/v1/alerts?limit=6`);
+                const data = await res.json();
+                const container = document.getElementById("alerts-container");
+                if (!data.alerts || data.alerts.length === 0) {
+                    container.innerHTML = '<div style="color: var(--primary); font-size: 0.9rem;">✓ Không có cảnh báo nguy kịch nào. Mọi chỉ số đều trong vùng an toàn.</div>';
+                    return;
+                }
+                container.innerHTML = data.alerts.map(a => `
+                    <div class="alert-item">
+                        <span class="alert-tag ${a.severity === 'CRITICAL' ? 'tag-critical' : 'tag-warning'}">${a.severity}</span>
+                        <div style="flex: 1;">
+                            <strong>[${a.zone}]</strong> ${a.message}
+                            <span style="font-size: 0.75rem; color: var(--text-muted); margin-left: 8px;">${new Date(a.timestamp * 1000).toLocaleTimeString()}</span>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (e) {
+                console.error("Alerts fetch error:", e);
+            }
+        }
+
+        async function fetchValveShadow() {
+            try {
+                const res = await fetch(`${SHADOW_API}/api/v1/shadow/valve_main`);
+                const data = await res.json();
+                const state = data.shadow.reported.state || "CLOSED";
+                const el = document.getElementById("val-valve-main-state");
+                el.innerText = state;
+                el.style.color = state === "OPEN" ? "var(--primary)" : "var(--warning)";
+            } catch (e) {}
+        }
+
+        async function controlValve(valveId, action) {
+            try {
+                const res = await fetch(`${SHADOW_API}/api/v1/valves/${valveId}/command`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ action: action, duration_sec: 600, ttl_seconds: 900 })
+                });
+                const result = await res.json();
+                alert(`Lệnh điều khiển [${action}] có chữ ký số Ed25519 đã phát xuất thành công!\nCommand ID: ${result.command_id}`);
+                fetchValveShadow();
+            } catch (e) {
+                alert("Lỗi gửi lệnh: " + e);
+            }
+        }
+
+        // Vòng lặp cập nhật dữ liệu thời gian thực
+        setInterval(() => {
+            fetchStats();
+            fetchZones();
+            fetchAlerts();
+            fetchValveShadow();
+        }, 2000);
+
+        fetchStats();
+        fetchZones();
+        fetchAlerts();
+        fetchValveShadow();
+    </script>
 </body>
 </html>

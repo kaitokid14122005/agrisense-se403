@@ -1,0 +1,22 @@
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 27956)
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 27956)
+[Signer] Đã nạp Cloud Private Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_private.pem
+[Actuator] Đã nạp Cloud Public Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_public.pem
+[Signer] Đã nạp Cloud Private Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_private.pem
+[Actuator] Đã nạp Cloud Public Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_public.pem
+[Signer] Đã nạp Cloud Private Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_private.pem
+[Actuator] Đã nạp Cloud Public Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_public.pem
+[Signer] Đã nạp Cloud Private Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_private.pem
+[Actuator] Đã nạp Cloud Public Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_public.pem
+[Signer] Đã nạp Cloud Private Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_private.pem
+[Actuator] Đã nạp Cloud Public Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_public.pem
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 27956)
+
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.166s
+
+OK

@@ -1,3 +1,11 @@
+# Security keys & credentials (whitelisting demo/test keys for clean clone single-command startup)
+*.pem
+*.key
+device_credentials.json
+!certs_and_keys/cloud_ed25519_private.pem
+!certs_and_keys/cloud_ed25519_public.pem
+!certs_and_keys/device_credentials.json
+
 # Node / Python / OS
 node_modules/
 __pycache__/

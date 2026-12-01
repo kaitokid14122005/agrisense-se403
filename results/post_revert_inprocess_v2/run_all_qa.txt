@@ -1,0 +1,122 @@
+﻿# Command: python tests/qa/run_all_qa.py
+# Timestamp: 2026-11-29T16:52:13.3484860+07:00
+# Available RAM: 1.14 GB
+
+======================================================================
+AGRISENSE SE-403 ARCHITECTURE VERIFICATION TEST HARNESS (QA-01 -> QA-04)
+======================================================================
+HARDWARE & TEST ENVIRONMENT:
+  - OS:              Windows 11 (AMD64)
+  - CPU:             Intel64 Family 6 Model 140 Stepping 1, GenuineIntel (4 physical, 8 logical cores)
+  - RAM:             11.78 GB Total (1.1 GB Available)
+  - Python Runtime:  3.14.7
+======================================================================
+
+>>> EXECUTING TEST 1/4: AVAILABILITY & OFFLINE RESILIENCE <<<
+[Edge Gateway DB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+
+========================================================
+  [QA-01] BẮT ĐẦU KIỂM THỬ TÍNH SẴN SÀNG & TỰ TRỊ BIÊN
+  - Thời gian giả lập mất mạng: 5s
+  - Số bản tin phát sinh trong kỳ: 500
+========================================================
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 30896)
+[Phase 1] Online: Đã đẩy 100 bản tin thành công lên Cloud.
+[Phase 2] >>> MẤT KẾT NỐI MẠNG CLOUD TRONG 5 GIÂY <<<
+  -> [OFFLINE RULE TRIGGER] Tại lúc offline: Soil moisture 34.0% below 40.0% threshold -> Activated 10-min irrigation -> BẬT VAN THÀNH CÔNG!
+[Phase 2] Kết thúc offline. Số bản tin tích lũy trong SQLite: 400
+[Phase 3] >>> MẠNG KHÔI PHỤC! BẮT ĐẦU XẢ ĐỆM (STORE-AND-FORWARD REPLAY) <<<
+
+--- KẾT QUẢ KIỂM CHỨNG AVAILABILITY ---
+  - Tổng bản tin sinh ra:        500
+  - Tổng bản tin lưu tại Cloud:  500
+  - Tỷ lệ mất bản tin:           0.0% (Kỳ vọng: 0%)
+  - Thời gian xả đệm đồng bộ:    0.5923s
+  - Tốc độ xả đệm:               675.3 msg/s
+  - Rule Engine chạy khi offline: CÓ (ĐẠT)
+  - Đánh giá:                    PASSED
+
+>>> EXECUTING TEST 2/4: PERFORMANCE & LATENCY (p50/p95/p99) <<<
+[Signer] Đã nạp Cloud Private Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_private.pem
+[Actuator] Đã nạp Cloud Public Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_public.pem
+
+========================================================
+  [QA-02] BẮT ĐẦU KIỂM THỬ HIỆU NĂNG & ĐỘ TRỄ (PERFORMANCE)
+  - Số lượng lệnh điều khiển van: 250 (>= 200)
+  - Mục tiêu độ trễ điều khiển van: <= 3.0 giây
+  - Mục tiêu độ trễ cảnh báo:      <= 60.0 giây
+========================================================
+
+--- KẾT QUẢ ĐO ĐỘ TRỄ LỆNH VAN (N = 250 lệnh) ---
+  - p50 (Median):   2.68 ms
+  - p95:            2.94 ms
+  - p99:            3.05 ms (Mục tiêu: <= 3000 ms)
+  - Min / Max:      2.25 ms / 3.26 ms
+  - Đánh giá lệnh:  PASSED (ĐẠT)
+
+--- KẾT QUẢ ĐO ĐỘ TRỄ CẢNH BÁO KHẨN CẤP (CEP ENGINE) ---
+  - Trung bình:     0.003 ms
+  - p95:            0.004 ms (Mục tiêu: <= 60.000 ms)
+  - Đánh giá alert: PASSED (ĐẠT)
+
+>>> EXECUTING TEST 3/4: SCALABILITY & INGESTION STRESS <<<
+
+========================================================
+  [QA-03] BẮT ĐẦU KIỂM THỬ KHẢ NĂNG MỞ RỘNG (SCALABILITY)
+  - Các nấc kiểm thử: 1.000 -> 5.000 -> 10.000 Cảm biến
+  - Đo đạc: Thông lượng (Throughput), Tiêu hao CPU, RAM, Consumer Lag
+========================================================
+[Đang đo Tier: 1,000 Cảm biến]...
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 30896)
+  -> Thông lượng ghi nhận: 601.8 msg/s (Kỳ vọng chuẩn: 33.3 msg/s)
+  -> Tiêu hao RAM:        49.8 MB (CPU: 17.3%)
+[Đang đo Tier: 5,000 Cảm biến]...
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 30896)
+  -> Thông lượng ghi nhận: 741.6 msg/s (Kỳ vọng chuẩn: 166.7 msg/s)
+  -> Tiêu hao RAM:        50.2 MB (CPU: 27.4%)
+[Đang đo Tier: 10,000 Cảm biến]...
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 30896)
+  -> Thông lượng ghi nhận: 772.1 msg/s (Kỳ vọng chuẩn: 333.3 msg/s)
+  -> Tiêu hao RAM:        50.8 MB (CPU: 28.8%)
+
+--- KẾT QUẢ NGOẠI SUY CHO 50.000 THIẾT BỊ ---
+  - Yêu cầu thông lượng chuẩn:  1666.7 msg/s
+  - Yêu cầu tải đỉnh (5x):     8333.3 msg/s
+  - Năng lực đo được đơn node: 705.2 msg/s
+  - Đáp ứng tải chuẩn đơn node: CẦN SCALE
+  - Đáp ứng tải đỉnh 5x:        CẦN CLUSTERING KAFKA (Đã nêu giải pháp v2)
+
+>>> EXECUTING TEST 4/4: SECURITY & ATTACK VECTORS <<<
+============================================================
+STARTING QA TEST SUITE: SECURITY & ATTACK VECTORS
+Iterations per attack vector: 100
+============================================================
+[Signer] Đã nạp Cloud Private Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_private.pem
+[Actuator] Đã nạp Cloud Public Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_public.pem
+
+[Vector 1/5] Testing Rogue Unsigned Commands...
+  Rejection Rate: 100.0% (100/100)
+
+[Vector 2/5] Testing Tampered Signed Commands...
+  Rejection Rate: 100.0% (100/100)
+
+[Vector 3/5] Testing Replay Attacks...
+  Rejection Rate: 100.0% (100/100)
+
+[Vector 4/5] Testing Expired TTL Commands...
+  Rejection Rate: 100.0% (100/100)
+
+[Vector 5/5] Testing Malicious OTA Firmware Binaries...
+  Rejection Rate: 100.0% (100/100)
+============================================================
+OVERALL SECURITY QA SCORE: 100.00% rejection rate (500/500)
+============================================================
+
+======================================================================
+ALL QA TESTS FINISHED IN 12.05s!
+Benchmark results successfully exported to: C:\Users\phana\agrisense-se403\tests\qa\qa_benchmark_results.json
+======================================================================

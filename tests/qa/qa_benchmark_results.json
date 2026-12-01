@@ -1,0 +1,146 @@
+{
+  "timestamp": "2026-11-18T22:24:04+0700",
+  "total_duration_sec": 34.96,
+  "machine_specs": {
+    "os": "Windows",
+    "os_release": "11",
+    "os_version": "10.0.26300",
+    "machine_arch": "AMD64",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "cpu_count_physical": 4,
+    "cpu_count_logical": 8,
+    "cpu_max_freq_mhz": 2419.0,
+    "ram_total_gb": 11.78,
+    "ram_available_gb": 1.84,
+    "python_version": "3.14.7"
+  },
+  "availability": {
+    "test_name": "Availability & Offline Resilience (QA-01)",
+    "offline_seconds_simulated": 5,
+    "offline_duration_actual_sec": 5.57,
+    "total_messages_generated": 500,
+    "messages_stored_in_cloud": 500,
+    "messages_lost": 0,
+    "loss_percentage": 0.0,
+    "sync_replay_duration_sec": 3.331,
+    "replay_throughput_msg_sec": 120.1,
+    "rule_executed_offline": true,
+    "rule_execution_log": [
+      {
+        "timestamp": 1795015412.1042886,
+        "device_id": "sensor_0000",
+        "moisture": 34.0,
+        "action": "OPEN_VALVE",
+        "reason": "Soil moisture 34.0% below 40.0% threshold -> Activated 10-min irrigation",
+        "offline": true
+      }
+    ],
+    "target_met": true
+  },
+  "performance": {
+    "test_name": "Performance & Latency (QA-02 & QA-05)",
+    "sample_size": 250,
+    "valve_latency_ms": {
+      "min": 2.22,
+      "max": 3.53,
+      "avg": 2.72,
+      "p50": 2.71,
+      "p95": 3.06,
+      "p99": 3.24,
+      "target_sec": 3.0,
+      "target_met": true
+    },
+    "alert_latency_ms": {
+      "avg": 0.004,
+      "p95": 0.006,
+      "target_sec": 60.0,
+      "target_met": true
+    },
+    "target_met": true
+  },
+  "scalability": {
+    "test_name": "Scalability & Stress Benchmark (QA-02)",
+    "tiers": [
+      {
+        "sensor_count": 1000,
+        "expected_normal_rate_msg_sec": 33.3,
+        "actual_benchmark_throughput_msg_sec": 121.7,
+        "cpu_usage_pct": 32.5,
+        "ram_usage_mb": 54.3,
+        "ram_delta_mb": 0.0,
+        "duration_sec": 1.36,
+        "records_tested": 166
+      },
+      {
+        "sensor_count": 5000,
+        "expected_normal_rate_msg_sec": 166.7,
+        "actual_benchmark_throughput_msg_sec": 119.6,
+        "cpu_usage_pct": 44.6,
+        "ram_usage_mb": 52.5,
+        "ram_delta_mb": 0.0,
+        "duration_sec": 6.97,
+        "records_tested": 833
+      },
+      {
+        "sensor_count": 10000,
+        "expected_normal_rate_msg_sec": 333.3,
+        "actual_benchmark_throughput_msg_sec": 116.2,
+        "cpu_usage_pct": 41.3,
+        "ram_usage_mb": 44.4,
+        "ram_delta_mb": 0.0,
+        "duration_sec": 14.33,
+        "records_tested": 1666
+      }
+    ],
+    "extrapolation_50k": {
+      "target_sensors": 50000,
+      "required_normal_throughput_msg_sec": 1666.7,
+      "required_peak_throughput_msg_sec": 8333.3,
+      "measured_single_node_capacity_msg_sec": 119.2,
+      "can_handle_normal_on_single_node": false,
+      "can_handle_peak_on_single_node": false,
+      "bottlenecks_identified": [
+        "I/O Bottleneck: Ghi đĩa đơn luồng trên ổ HDD/SATA thông thường sẽ chạm trần tại ~3.500 IOPS.",
+        "Socket Descriptors: 50.000 kết nối MQTT TCP đồng thời đòi hỏi ulimit -n >= 65535 và kernel tuning.",
+        "Python GIL: Tiến trình Ingestion đơn luồng không tận dụng hết CPU đa nhân nếu không chạy multi-workers."
+      ],
+      "v2_recommendations": [
+        "Triển khai cụm phân tán EMQX Cluster (3 nodes) để chia sẻ 50.000 socket connections.",
+        "Sử dụng Apache Kafka với 16 hoặc 32 partitions theo farm_id để song song hóa Ingestion.",
+        "Sử dụng TimescaleDB trên ổ SSD NVMe công nghiệp cấu hình RAID 10."
+      ]
+    }
+  },
+  "security": {
+    "overall_pass_rate": 100.0,
+    "total_tested": 500,
+    "total_rejected": 500,
+    "details": {
+      "rogue_unsigned": {
+        "total": 100,
+        "rejected": 100,
+        "pass_rate": 100.0
+      },
+      "tampered_payload": {
+        "total": 100,
+        "rejected": 100,
+        "pass_rate": 100.0
+      },
+      "replay_attack": {
+        "total": 100,
+        "rejected": 100,
+        "pass_rate": 100.0
+      },
+      "expired_ttl": {
+        "total": 100,
+        "rejected": 100,
+        "pass_rate": 100.0
+      },
+      "tampered_ota": {
+        "total": 100,
+        "rejected": 100,
+        "pass_rate": 100.0
+      }
+    }
+  }
+}

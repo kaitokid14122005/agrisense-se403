@@ -1,0 +1,27 @@
+========================================================
+  [QA-03] BẮT ĐẦU KIỂM THỬ KHẢ NĂNG MỞ RỘNG (SCALABILITY)
+  - Các nấc kiểm thử: 1.000 -> 5.000 -> 10.000 Cảm biến
+  - Đo đạc: Thông lượng (Throughput), Tiêu hao CPU, RAM, Consumer Lag
+========================================================
+[Đang đo Tier: 1,000 Cảm biến]...
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 15308)
+  -> Thông lượng ghi nhận: 370.5 msg/s (Kỳ vọng chuẩn: 33.3 msg/s)
+  -> Tiêu hao RAM:        20.6 MB (CPU: 100.0%)
+[Đang đo Tier: 5,000 Cảm biến]...
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 15308)
+  -> Thông lượng ghi nhận: 526.0 msg/s (Kỳ vọng chuẩn: 166.7 msg/s)
+  -> Tiêu hao RAM:        21.2 MB (CPU: 100.0%)
+[Đang đo Tier: 10,000 Cảm biến]...
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 15308)
+  -> Thông lượng ghi nhận: 643.9 msg/s (Kỳ vọng chuẩn: 333.3 msg/s)
+  -> Tiêu hao RAM:        22.0 MB (CPU: 100.0%)
+
+--- KẾT QUẢ NGOẠI SUY CHO 50.000 THIẾT BỊ ---
+  - Yêu cầu thông lượng chuẩn:  1666.7 msg/s
+  - Yêu cầu tải đỉnh (5x):     8333.3 msg/s
+  - Năng lực đo được đơn node: 513.5 msg/s
+  - Đáp ứng tải chuẩn đơn node: CẦN SCALE
+  - Đáp ứng tải đỉnh 5x:        CẦN CLUSTERING KAFKA (Đã nêu giải pháp v2)

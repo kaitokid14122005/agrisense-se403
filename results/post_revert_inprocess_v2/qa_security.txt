@@ -1,0 +1,28 @@
+﻿# Command: python tests/qa/qa_security.py
+# Timestamp: 2026-11-29T16:51:46.8682496+07:00
+# Available RAM: 0.97 GB
+
+============================================================
+STARTING QA TEST SUITE: SECURITY & ATTACK VECTORS
+Iterations per attack vector: 100
+============================================================
+[Signer] Đã nạp Cloud Private Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_private.pem
+[Actuator] Đã nạp Cloud Public Key từ: C:\Users\phana\agrisense-se403\certs_and_keys\cloud_ed25519_public.pem
+
+[Vector 1/5] Testing Rogue Unsigned Commands...
+  Rejection Rate: 100.0% (100/100)
+
+[Vector 2/5] Testing Tampered Signed Commands...
+  Rejection Rate: 100.0% (100/100)
+
+[Vector 3/5] Testing Replay Attacks...
+  Rejection Rate: 100.0% (100/100)
+
+[Vector 4/5] Testing Expired TTL Commands...
+  Rejection Rate: 100.0% (100/100)
+
+[Vector 5/5] Testing Malicious OTA Firmware Binaries...
+  Rejection Rate: 100.0% (100/100)
+============================================================
+OVERALL SECURITY QA SCORE: 100.00% rejection rate (500/500)
+============================================================

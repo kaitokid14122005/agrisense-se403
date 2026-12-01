@@ -1,0 +1,27 @@
+﻿# Command: python tests/qa/qa_availability.py
+# Timestamp: 2026-11-29T16:51:14.2088078+07:00
+# Available RAM: 1.11 GB
+
+[Edge Gateway DB PRAGMA] synchronous=2, journal_mode=delete
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=delete
+
+========================================================
+  [QA-01] BẮT ĐẦU KIỂM THỬ TÍNH SẴN SÀNG & TỰ TRỊ BIÊN
+  - Thời gian giả lập mất mạng: 10s
+  - Số bản tin phát sinh trong kỳ: 500
+========================================================
+[Cloud TSDB PRAGMA] synchronous=2, journal_mode=wal (persistent connection established in thread 27712)
+[Phase 1] Online: Đã đẩy 100 bản tin thành công lên Cloud.
+[Phase 2] >>> MẤT KẾT NỐI MẠNG CLOUD TRONG 10 GIÂY <<<
+  -> [OFFLINE RULE TRIGGER] Tại lúc offline: Soil moisture 34.0% below 40.0% threshold -> Activated 10-min irrigation -> BẬT VAN THÀNH CÔNG!
+[Phase 2] Kết thúc offline. Số bản tin tích lũy trong SQLite: 400
+[Phase 3] >>> MẠNG KHÔI PHỤC! BẮT ĐẦU XẢ ĐỆM (STORE-AND-FORWARD REPLAY) <<<
+
+--- KẾT QUẢ KIỂM CHỨNG AVAILABILITY ---
+  - Tổng bản tin sinh ra:        500
+  - Tổng bản tin lưu tại Cloud:  500
+  - Tỷ lệ mất bản tin:           0.0% (Kỳ vọng: 0%)
+  - Thời gian xả đệm đồng bộ:    0.556s
+  - Tốc độ xả đệm:               719.5 msg/s
+  - Rule Engine chạy khi offline: CÓ (ĐẠT)
+  - Đánh giá:                    PASSED
